@@ -143,16 +143,17 @@ Cliente (Browser / Postman)
 └─────────────────────────────────────────────────────┘
 ```
 
-### Reglas de la arquitectura
+### Reglas de la arquitectura:
 
-| Capa        | Importa desde                     | Nunca importa                |
-|-------------|-----------------------------------|------------------------------|
-| Routes      | middlewares, controllers          | DAO, modelos, servicios     |
-| Middlewares | servicios de auth                 | DAO, modelos                |
-| Controllers | repositorios, servicios, DTOs     | DAO, modelos directamente   |
-| Repositories| DAOs                              | req, res, next, modelos     |
-| DAOs        | modelos                           | req, res, cualquier capa    |
-| Servicios   | repositorios, DAOs, otros servicios | req, res                  |
+
+| Capa         | Importa desde                       | Nunca importa             |
+| ------------ | ----------------------------------- | ------------------------- |
+| Routes       | middlewares, controllers            | DAO, modelos, servicios   |
+| Middlewares  | servicios de auth                   | DAO, modelos              |
+| Controllers  | repositorios, servicios, DTOs       | DAO, modelos directamente |
+| Repositories | DAOs                                | req, res, next, modelos   |
+| DAOs         | modelos                             | req, res, cualquier capa  |
+| Servicios    | repositorios, DAOs, otros servicios | req, res                  |
 
 ---
 
@@ -190,16 +191,17 @@ El servidor arranca en `http://localhost:8080` (o el puerto configurado en `.env
 
 ## 5. Variables de entorno
 
-| Variable       | Obligatoria | Descripcion                              |
-|----------------|-------------|------------------------------------------|
-| `PORT`         | No          | Puerto del servidor (default: 3000)      |
-| `APP_URL`      | No          | URL base (para enlaces en correos)       |
-| `MONGODB_URI`  | **Si**      | Cadena de conexion a MongoDB             |
-| `JWT_SECRET`   | **Si**      | Secreto para firmar tokens JWT           |
-| `NODE_ENV`     | No          | `development` o `production`             |
-| `EMAIL_SERVICE`| No          | Servicio SMTP (default: gmail)           |
-| `EMAIL_USER`   | No          | Usuario SMTP                             |
-| `EMAIL_PASS`   | No          | Password SMTP (o token de aplicacion)    |
+
+| Variable        | Obligatoria | Descripcion                           |
+| --------------- | ----------- | ------------------------------------- |
+| `PORT`          | No          | Puerto del servidor (default: 3000)   |
+| `APP_URL`       | No          | URL base (para enlaces en correos)    |
+| `MONGODB_URI`   | **Si**      | Cadena de conexion a MongoDB          |
+| `JWT_SECRET`    | **Si**      | Secreto para firmar tokens JWT        |
+| `NODE_ENV`      | No          | `development` o `production`          |
+| `EMAIL_SERVICE` | No          | Servicio SMTP (default: gmail)        |
+| `EMAIL_USER`    | No          | Usuario SMTP                          |
+| `EMAIL_PASS`    | No          | Password SMTP (o token de aplicacion) |
 
 ### Archivos de entorno
 
@@ -217,65 +219,70 @@ Todas las rutas API devuelven JSON con formato `{ status, payload }` o `{ status
 
 ### Productos (`/api/products`)
 
-| Metodo | Ruta                    | Autenticacion  | Descripcion                          |
-|--------|-------------------------|----------------|--------------------------------------|
-| GET    | `/api/products`         | No             | Listar productos (paginado, filtros) |
-| GET    | `/api/products/:pid`    | No             | Obtener producto por ID              |
-| POST   | `/api/products`         | JWT + admin    | Crear producto (soporta thumbnails)  |
-| PUT    | `/api/products/:pid`    | JWT + admin    | Actualizar producto                  |
-| DELETE | `/api/products/:pid`    | JWT + admin    | Eliminar producto                    |
+
+| Metodo | Ruta                 | Autenticacion | Descripcion                          |
+| ------ | -------------------- | ------------- | ------------------------------------ |
+| GET    | `/api/products`      | No            | Listar productos (paginado, filtros) |
+| GET    | `/api/products/:pid` | No            | Obtener producto por ID              |
+| POST   | `/api/products`      | JWT + admin   | Crear producto (soporta thumbnails)  |
+| PUT    | `/api/products/:pid` | JWT + admin   | Actualizar producto                  |
+| DELETE | `/api/products/:pid` | JWT + admin   | Eliminar producto                    |
 
 **Parametros de consulta (GET /api/products):**
 
-| Parametro | Tipo   | Descripcion                                    |
-|-----------|--------|------------------------------------------------|
-| `limit`   | Number | Cantidad por pagina (default: 10, max: 100)    |
-| `page`    | Number | Numero de pagina (default: 1)                  |
-| `sort`    | String | `asc` o `desc` para ordenar por precio         |
-| `category`| String | Filtrar por categoria                          |
-| `status`  | Bool   | Filtrar por estado (true/false)                |
+
+| Parametro  | Tipo   | Descripcion                                 |
+| ---------- | ------ | ------------------------------------------- |
+| `limit`    | Number | Cantidad por pagina (default: 10, max: 100) |
+| `page`     | Number | Numero de pagina (default: 1)               |
+| `sort`     | String | `asc` o `desc` para ordenar por precio      |
+| `category` | String | Filtrar por categoria                       |
+| `status`   | Bool   | Filtrar por estado (true/false)             |
 
 ### Autenticacion (`/api/sessions`)
 
-| Metodo | Ruta                    | Autenticacion  | Descripcion                          |
-|--------|-------------------------|----------------|--------------------------------------|
-| POST   | `/api/sessions/register`| No             | Registrar nuevo usuario              |
-| POST   | `/api/sessions/login`   | No             | Iniciar sesion                       |
-| GET    | `/api/sessions/current` | JWT            | Obtener usuario actual               |
-| POST   | `/api/sessions/logout`  | No             | Cerrar sesion (limpia cookie)        |
-| POST   | `/api/sessions/forgot-password` | No     | Solicitar reset de contrasena        |
-| POST   | `/api/sessions/reset-password`  | No     | Ejecutar reset de contrasena         |
-| GET    | `/api/sessions/users`   | JWT + admin    | Listar todos los usuarios            |
-| DELETE | `/api/sessions/users/:uid` | JWT + admin  | Eliminar usuario                     |
+
+| Metodo | Ruta                            | Autenticacion | Descripcion                   |
+| ------ | ------------------------------- | ------------- | ----------------------------- |
+| POST   | `/api/sessions/register`        | No            | Registrar nuevo usuario       |
+| POST   | `/api/sessions/login`           | No            | Iniciar sesion                |
+| GET    | `/api/sessions/current`         | JWT           | Obtener usuario actual        |
+| POST   | `/api/sessions/logout`          | No            | Cerrar sesion (limpia cookie) |
+| POST   | `/api/sessions/forgot-password` | No            | Solicitar reset de contrasena |
+| POST   | `/api/sessions/reset-password`  | No            | Ejecutar reset de contrasena  |
+| GET    | `/api/sessions/users`           | JWT + admin   | Listar todos los usuarios     |
+| DELETE | `/api/sessions/users/:uid`      | JWT + admin   | Eliminar usuario              |
 
 ### Codigos de error HTTP
 
-| Codigo | Significado                    |
-|--------|--------------------------------|
-| 200    | Exito                          |
-| 201    | Creado exitosamente            |
-| 400    | Datos invalidos o incompletos  |
+
+| Codigo | Significado                                |
+| ------ | ------------------------------------------ |
+| 200    | Exito                                      |
+| 201    | Creado exitosamente                        |
+| 400    | Datos invalidos o incompletos              |
 | 401    | No autenticado (token faltante o invalido) |
-| 403    | No autorizado (rol incorrecto) |
-| 404    | Recurso o ruta no encontrada   |
-| 409    | Conflicto (duplicado)          |
-| 500    | Error interno del servidor     |
+| 403    | No autorizado (rol incorrecto)             |
+| 404    | Recurso o ruta no encontrada               |
+| 409    | Conflicto (duplicado)                      |
+| 500    | Error interno del servidor                 |
 
 ---
 
 ## 7. Rutas de vistas
 
-| Metodo | Ruta                    | Autenticacion  | Descripcion                          |
-|--------|-------------------------|----------------|--------------------------------------|
-| GET    | `/`                     | JWT            | Redirige segun rol                   |
-| GET    | `/login`                | Solo no auth   | Formulario de login                  |
-| GET    | `/register`             | Solo no auth   | Formulario de registro               |
-| GET    | `/forgot-password`      | No             | Formulario de recuperacion           |
-| GET    | `/reset-password/:token`| No             | Formulario de nueva contrasena       |
-| GET    | `/profile`              | JWT            | Perfil del usuario                   |
-| GET    | `/products`             | JWT + user     | Listado de productos                 |
-| GET    | `/realtimeproducts`     | JWT + admin    | Gestion de productos via WebSocket   |
-| GET    | `/cart/:cid`            | JWT            | Vista del carrito                    |
+
+| Metodo | Ruta                     | Autenticacion | Descripcion                        |
+| ------ | ------------------------ | ------------- | ---------------------------------- |
+| GET    | `/`                      | JWT           | Redirige segun rol                 |
+| GET    | `/login`                 | Solo no auth  | Formulario de login                |
+| GET    | `/register`              | Solo no auth  | Formulario de registro             |
+| GET    | `/forgot-password`       | No            | Formulario de recuperacion         |
+| GET    | `/reset-password/:token` | No            | Formulario de nueva contrasena     |
+| GET    | `/profile`               | JWT           | Perfil del usuario                 |
+| GET    | `/products`              | JWT + user    | Listado de productos               |
+| GET    | `/realtimeproducts`      | JWT + admin   | Gestion de productos via WebSocket |
+| GET    | `/cart/:cid`             | JWT           | Vista del carrito                  |
 
 ---
 
@@ -287,15 +294,17 @@ Socket.IO se conecta sobre el mismo servidor HTTP. La conexion requiere autentic
 
 ### Eventos incluidos
 
-| Evento (cliente → servidor) | Descripcion                    |
-|-----------------------------|--------------------------------|
-| `createProduct`             | Crea un producto (solo admin)  |
-| `deleteProduct`             | Elimina un producto (admin)    |
+
+| Evento (cliente → servidor) | Descripcion                   |
+| ---------------------------- | ----------------------------- |
+| `createProduct`              | Crea un producto (solo admin) |
+| `deleteProduct`              | Elimina un producto (admin)   |
+
 
 | Evento (servidor → cliente) | Descripcion                    |
-|-----------------------------|--------------------------------|
-| `publishProducts`           | Lista actualizada de productos |
-| `statusError`               | Error (solo al emisor)         |
+| ---------------------------- | ------------------------------ |
+| `publishProducts`            | Lista actualizada de productos |
+| `statusError`                | Error (solo al emisor)         |
 
 ### Como agregar un nuevo evento
 
@@ -318,7 +327,7 @@ Luego, `Object.entries(eventsMap).forEach(...)` lo registra automaticamente.
 
 ## 9. Como agregar una nueva entidad
 
-La plantilla ya incluye dos entidades funcionales: **User** (autenticacion) y **Product** (CRUD completo). Si necesitas una entidad nueva (ej. `Posts`), el proceso es identico al que siguen User y Product:
+La plantilla ya incluye dos entidades funcionales: **User** (autenticacion) y **Product** (CRUD completo). Si necesitas una entidad nueva (ej. `Posts`), el proceso es identico al que siguen User y Product
 
 > **Tip:** Revisa los archivos de `Product` como referencia viva — `productModel.js`, `productManager.js`, `productRepository.js`, `productController.js`, `productRouter.js`, `productDTO.js`.
 
@@ -407,17 +416,20 @@ Cuando uses esta plantilla para un proyecto real, deberas eliminar el codigo de 
 ### Lo que puedes eliminar
 
 **Seguro (no afecta la estructura):**
+
 - Las vistas de ejemplo (`cart.handlebars`, `realTimeProducts.handlebars`) si no usas carrito o WebSocket.
 - Los controladores viewController si solo usas API (sin SSR).
 - Los archivos de `public/js/` que no uses.
 - Los estilos de `public/css/` (cambiarlos por los tuyos).
 
 **Con cuidado (afecta funcionalidad):**
+
 - Las funciones de `emailService.js` si no envias correos (pero manten el archivo como placeholder).
 - Los metodos de `sessionController.js` que no uses (forgot-password, reset-password, etc).
 - Si no necesitas productos, elimina `productRouter.js`, `productController.js`, `productRepository.js`, `productManager.js`, `productModel.js`, `productDTO.js` y remueve las referencias en `app.js`, `websocket.js` y `viewController.js`.
 
 **No eliminar (estructura base):**
+
 - `mongoDAO.js`, los managers DAO, `MongoDAO` — sin esto no hay persistencia.
 - `env.config.js`, `passport.config.js` — configuracion esencial.
 - `auth.middleware.js`, `error.middleware.js` — seguridad y manejo de errores.
@@ -433,13 +445,14 @@ Cada archivo tiene un bloque de comentario inicial que explica su proposito. Si 
 
 Ademas de este README, cada capa tiene su propio archivo `DOCUMENTATION.md` con informacion detallada:
 
-| Archivo                                  | Contenido                                          |
-|------------------------------------------|----------------------------------------------------|
-| `src/config/DOCUMENTATION.md`            | Pasaporte, estrategias JWT, cookies, env           |
-| `src/dao/DOCUMENTATION.md`               | Patron DAO, MongoDAO base, modelos                |
-| `src/repositories/DOCUMENTATION.md`      | Patron repositorio, diferencia con DAO            |
-| `src/middlewares/DOCUMENTATION.md`        | Autenticacion vs autorizacion, orden de middlewares|
-| `src/utils/DOCUMENTATION.md`             | asyncHandler, constantsUtil, multer               |
+
+| Archivo                             | Contenido                                           |
+| ----------------------------------- | --------------------------------------------------- |
+| `src/config/DOCUMENTATION.md`       | Pasaporte, estrategias JWT, cookies, env            |
+| `src/dao/DOCUMENTATION.md`          | Patron DAO, MongoDAO base, modelos                  |
+| `src/repositories/DOCUMENTATION.md` | Patron repositorio, diferencia con DAO              |
+| `src/middlewares/DOCUMENTATION.md`  | Autenticacion vs autorizacion, orden de middlewares |
+| `src/utils/DOCUMENTATION.md`        | asyncHandler, constantsUtil, multer                 |
 
 Estos archivos funcionan como manual de referencia: explican _por que_ cada capa existe y _como_ modificarla, sin ser tutoriales paso a paso.
 
