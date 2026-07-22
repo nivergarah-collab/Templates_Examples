@@ -1,0 +1,5 @@
+node_modules/
+public/img/*
+!public/img/.gitkeep
+.env.local
+npm-debug.log*

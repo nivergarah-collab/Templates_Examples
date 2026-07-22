@@ -1,0 +1,46 @@
+<h1>Productos</h1>
+
+<div class="filters">
+  <form method="get" action="/products">
+    <select name="category">
+      <option value="">Todas las categorias</option>
+      <option value="ropa">Ropa</option>
+      <option value="electronica">Electronica</option>
+      <option value="hogar">Hogar</option>
+      <option value="deportes">Deportes</option>
+    </select>
+    <select name="sort">
+      <option value="">Sin orden</option>
+      <option value="asc">Precio ascendente</option>
+      <option value="desc">Precio descendente</option>
+    </select>
+    <button type="submit">Filtrar</button>
+  </form>
+</div>
+
+<div class="product-grid">
+  {{#each products}}
+    <div class="product-card">
+      <h3>{{this.title}}</h3>
+      <p class="description">{{this.description}}</p>
+      <p class="price">${{this.price}}</p>
+      <p class="stock">Stock: {{this.stock}}</p>
+      <p class="category">{{this.category}}</p>
+      <button onclick="addToCart('{{this.id}}')">Agregar al carrito</button>
+    </div>
+  {{/each}}
+</div>
+
+{{#if totalPages}}
+<div class="pagination">
+  {{#if hasPrevPage}}
+    <a href="/products?page={{prevPage}}&limit={{limit}}">Anterior</a>
+  {{/if}}
+  <span>Pagina {{page}} de {{totalPages}}</span>
+  {{#if hasNextPage}}
+    <a href="/products?page={{nextPage}}&limit={{limit}}">Siguiente</a>
+  {{/if}}
+</div>
+{{/if}}
+
+<script src="/js/ecommerce.js"></script>
