@@ -143,7 +143,7 @@ Cliente (Browser / Postman)
 └─────────────────────────────────────────────────────┘
 ```
 
-### Reglas de la arquitectura:
+### Reglas de la arquitectura
 
 
 | Capa         | Importa desde                       | Nunca importa             |
@@ -327,7 +327,7 @@ Luego, `Object.entries(eventsMap).forEach(...)` lo registra automaticamente.
 
 ## 9. Como agregar una nueva entidad
 
-La plantilla ya incluye dos entidades funcionales: **User** (autenticacion) y **Product** (CRUD completo). Si necesitas una entidad nueva (ej. `Posts`), el proceso es identico al que siguen User y Product
+La plantilla ya incluye dos entidades funcionales: **User** (autenticacion) y **Product** (CRUD completo). Si necesitas una entidad nueva (ej. `Posts`), el proceso es identico al que siguen User y Product:
 
 > **Tip:** Revisa los archivos de `Product` como referencia viva — `productModel.js`, `productManager.js`, `productRepository.js`, `productController.js`, `productRouter.js`, `productDTO.js`.
 
